@@ -37,13 +37,48 @@ réutilisables commercialement.
   centaines d'emails/jour.
 - Hébergement : un cron sur un petit VPS ou un Mac allumé.
 
+## Version self-service (zéro interaction client)
+
+Le client fait tout seul, sur le site (`veille_ao/web.py`) :
+1. Il décrit son activité en 2 phrases ; l'agent d'onboarding crée son profil
+   (mots-clés, exclusions, zone).
+2. Il confirme son email (double opt-in, RGPD) → essai gratuit 14 jours.
+3. Chaque matin, le cron envoie les digests (`python -m veille_ao --abonnes --envoyer`).
+4. Avant la fin de l'essai, le digest contient un lien de paiement Stripe ;
+   le webhook Stripe active ou résilie l'abonnement automatiquement.
+5. Désinscription en un clic dans chaque email.
+
+L'acquisition passe par la **publicité payante** au lieu de la prospection :
+Google Ads sur des recherches à forte intention (« appel d'offres
+photovoltaïque », « marchés publics site internet »…), qui mènent à la page.
+
+## Budget (5 000 à 10 000 € disponibles) : ne pas tout dépenser d'un coup
+
+**Phase 1 — test, ~1 000 € sur 6 semaines**
+| Poste | Coût |
+|---|---|
+| Nom de domaine | ~15 €/an |
+| Petit VPS (site + cron) | ~5-10 €/mois |
+| Emails transactionnels (Brevo/Mailjet) | 0-25 €/mois |
+| API Claude | ~20-60 €/mois selon le nombre d'essais |
+| Stripe | pas d'abonnement, ~1,5 % + 0,25 € par paiement |
+| Google Ads, 2-3 niches | 600-800 € |
+| Relecture CGV / comptable (optionnel) | 100-200 € |
+
+On mesure : coût par inscription à l'essai, taux essai → payant.
+
+**Décision à 6 semaines**
+- Coût d'acquisition d'un client payant < ~90 € (3 mois d'abonnement) →
+  phase 2 : 3 000 à 5 000 € de pub sur les niches qui marchent.
+- Sinon : on change de message ou de niche une fois, puis on arrête. Le reste
+  du budget n'est pas touché.
+
 ## Ce qui reste manuel (soyons honnêtes)
 
-1. **Trouver les 10 premiers clients** : LinkedIn, fédérations du métier,
-   emails B2B personnalisés (autorisés par la CNIL s'ils concernent l'activité
-   pro du destinataire, avec lien de désinscription). Pas de spam de masse.
-2. Créer le profil de chaque client (10 minutes avec lui).
-3. ~2 à 4 h/semaine de support une fois lancé.
+1. Créer les comptes à ton nom : micro-entreprise, Stripe, domaine, VPS,
+   emails, Google Ads (identité et SIRET requis, je ne peux pas le faire à ta place).
+2. Compléter les mentions légales / CGV (placeholders `[À COMPLÉTER]`).
+3. Surveiller les campagnes pub ~1 h/semaine et répondre aux rares emails.
 
 **Règle d'arrêt** : moins de 5 clients payants au bout de 3 mois → changer de
 niche ou arrêter.

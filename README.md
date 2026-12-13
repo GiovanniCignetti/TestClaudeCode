@@ -107,3 +107,11 @@ python -m veille_ao --profil profils/client.json --envoyer
 - Les avis déjà envoyés sont mémorisés (`data/veille.sqlite3`) : jamais de doublon.
 - Modèle : `VEILLE_MODEL` (défaut `claude-opus-5-5`, effort bas).
 - Tests : `python -m pytest`.
+
+### Site self-service (`veille_ao/web.py`)
+
+```bash
+uvicorn veille_ao.web:app --port 8000     # page d'accueil, inscription, confirmation, paiement, désinscription
+python -m veille_ao --abonnes --envoyer   # cron quotidien : digests de tous les abonnés en essai ou payants
+docker build -t veille-ao . && docker run -p 8000:8000 -v veille-data:/data --env-file .env veille-ao
+```
