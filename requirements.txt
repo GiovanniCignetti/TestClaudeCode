@@ -1,1 +1,3 @@
 anthropic>=0.116.0
+httpx>=0.27          # appels au LLM local (déjà installé avec anthropic)
+python-dotenv>=1.0   # charge automatiquement le fichier .env
