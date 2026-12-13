@@ -80,3 +80,11 @@ def test_run_end_to_end_and_no_duplicates(tmp_path):
     assert "90/100" in content and "BOAMP" in content and "IA" in content
     run([str(p)], **kw)  # 2e passage : l'avis déjà envoyé n'est pas renvoyé
     assert len(fake.calls) == 1
+
+
+def test_short_keywords_match_whole_words_only():
+    from veille_ao.prefilter import keyword_hits
+    n = boamp.Notice(idweb="x", objet="Aménagement d'un espace de capacité réduite")
+    assert keyword_hits(n, ["PAC"]) == []
+    n2 = boamp.Notice(idweb="y", objet="Installation d'une PAC air/eau et chaufferie")
+    assert keyword_hits(n2, ["PAC", "chauffer"]) == ["PAC", "chauffer"]

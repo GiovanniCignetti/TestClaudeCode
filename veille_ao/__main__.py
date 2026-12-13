@@ -30,6 +30,9 @@ def select(profile: ClientProfile, notices: list[boamp.Notice], store: SeenStore
         return []
     scored = score_without_ai(candidates) if sans_ia else scorer.score(profile, [n for n, _ in candidates])
     selected = [s for s in scored if s.score >= profile.score_min]
+    for s in scored:  # journal complet, pour vérifier ce que l'IA écarte
+        mark = "+" if s.score >= profile.score_min else "-"
+        print(f"  {mark} {s.score:3d} {s.notice.idweb} {s.notice.objet[:70]} | {s.pourquoi[:120]}")
     print(f"[{profile.id}] {len(selected)} avis retenus (score >= {profile.score_min}).")
     return selected
 

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 import unicodedata
 
 from .boamp import Notice
@@ -13,9 +14,16 @@ def normalize(text: str) -> str:
     return "".join(c for c in text if not unicodedata.combining(c))
 
 
+def _pattern(keyword: str) -> re.Pattern:
+    """Racine longue (« photovolta ») : sous-chaîne. Sigle court (« PAC ») : mot entier,
+    sinon « PAC » correspondrait à « espace » ou « capacité »."""
+    k = re.escape(normalize(keyword.strip()))
+    return re.compile(rf"(?<![a-z0-9]){k}(?![a-z0-9])" if len(keyword.strip()) <= 4 else k)
+
+
 def keyword_hits(notice: Notice, keywords: list[str]) -> list[str]:
     haystack = normalize(" ".join([notice.objet, *notice.descripteurs]))
-    return [k for k in keywords if normalize(k) in haystack]
+    return [k for k in keywords if k.strip() and _pattern(k).search(haystack)]
 
 
 def prefilter(notices: list[Notice], profile: ClientProfile) -> list[tuple[Notice, list[str]]]:
