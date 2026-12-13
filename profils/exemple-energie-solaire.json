@@ -1,0 +1,11 @@
+{
+  "id": "exemple-energie-solaire",
+  "nom": "Exemple — Bureau d'études énergie solaire",
+  "email": "client@example.com",
+  "metier": "Petit bureau d'études (5 personnes) spécialisé en photovoltaïque et bornes de recharge : études de faisabilité, AMO, maîtrise d'œuvre de centrales en toiture et ombrières de parking, audits énergétiques de bâtiments publics. Ne fait pas de travaux de pose lui-même.",
+  "mots_cles": ["photovolta", "solaire", "ombrière", "borne de recharge", "IRVE", "audit énergétique", "énergie renouvelable", "transition énergétique", "décret tertiaire"],
+  "exclusions": ["nettoyage", "restauration scolaire"],
+  "departements": [],
+  "score_min": 60,
+  "max_avis_ia": 40
+}

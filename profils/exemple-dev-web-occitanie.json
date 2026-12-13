@@ -1,0 +1,11 @@
+{
+  "id": "exemple-dev-web-occitanie",
+  "nom": "Exemple — Studio web à Toulouse",
+  "email": "client@example.com",
+  "metier": "Studio de 3 développeurs à Toulouse : création et refonte de sites web de collectivités, applications web sur mesure, accessibilité RGAA, hébergement et maintenance. Pas d'intégration ERP lourde ni de matériel informatique.",
+  "mots_cles": ["site internet", "site web", "application web", "développement", "refonte", "RGAA", "accessibilité numérique", "plateforme numérique", "logiciel", "maintenance applicative"],
+  "exclusions": ["fourniture de matériel", "photocopieur", "téléphonie"],
+  "departements": ["31", "09", "11", "12", "32", "34", "46", "65", "81", "82"],
+  "score_min": 60,
+  "max_avis_ia": 40
+}

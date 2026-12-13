@@ -80,3 +80,30 @@ Le code est **agnostique au déploiement** : application Python pure, lançable
 localement. La clé API est lue depuis l'environnement (jamais en dur), donc le
 même code se dockerise et se déploie ensuite sans modification (Cloud Run, ECS,
 une VM, etc.).
+
+## Cas d'usage : veille IA des appels d'offres (`veille_ao/`)
+
+Un premier produit bâti sur ces agents : chaque jour, récupérer les nouveaux
+avis de marché du BOAMP (open data, sans clé), les pré-filtrer par mots-clés et
+départements, les faire noter par Claude selon le profil d'un client, puis
+envoyer un digest email. Plan commercial : [docs/BUSINESS.md](docs/BUSINESS.md).
+
+```bash
+# Démo gratuite (sans IA, sans envoi) sur les avis publiés depuis hier
+python -m veille_ao --profil profils/exemple-energie-solaire.json --sans-ia
+
+# Version complète : scoring par Claude (clé API requise), digest dans out/
+python -m veille_ao --profil profils/exemple-energie-solaire.json --profil profils/exemple-dev-web-occitanie.json
+
+# Envoi réel des emails (SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASSWORD, SMTP_FROM)
+python -m veille_ao --profil profils/client.json --envoyer
+
+# Tous les matins à 7h (cron)
+# 0 7 * * * cd /chemin/TestClaudeCode && .venv/bin/python -m veille_ao --profil profils/client.json --envoyer
+```
+
+- Un client = un fichier JSON dans `profils/` (métier, mots-clés, exclusions,
+  départements, score minimal, plafond d'avis envoyés à l'IA).
+- Les avis déjà envoyés sont mémorisés (`data/veille.sqlite3`) : jamais de doublon.
+- Modèle : `VEILLE_MODEL` (défaut `claude-opus-5-5`, effort bas).
+- Tests : `python -m pytest`.
