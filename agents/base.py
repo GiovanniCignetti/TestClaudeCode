@@ -27,9 +27,11 @@ DEFAULT_LOCAL_MODEL = "llama3.1"
 DEFAULT_LOCAL_TIMEOUT = 300.0  # secondes : un modèle local sur CPU peut être lent
 
 
-def get_backend() -> str:
+def get_backend(backend: str | None = None) -> str:
     """Renvoie le backend configuré : "anthropic" (défaut) ou "local"."""
-    backend = os.environ.get("LLM_BACKEND", "anthropic").strip().lower()
+    if backend is None:
+        backend = os.environ.get("LLM_BACKEND", "anthropic")
+    backend = backend.strip().lower()
     if backend not in ("anthropic", "local"):
         raise ValueError(
             f"LLM_BACKEND={backend!r} invalide : utilisez 'anthropic' ou 'local'."
@@ -65,7 +67,7 @@ class BaseAgent:
         # pour rester rapides et économiques. Passez use_thinking=True pour un
         # agent qui a besoin de raisonnement multi-étapes.
         self.use_thinking = use_thinking
-        self.backend = backend or get_backend()
+        self.backend = get_backend(backend)
 
         if self.backend == "local":
             # Backend local : API compatible OpenAI (/v1/chat/completions).
@@ -133,5 +135,10 @@ class BaseAgent:
                 f"({self.base_url}, modèle {self.model}) : {exc}"
             ) from exc
 
-        content = response.json()["choices"][0]["message"].get("content") or ""
+        try:
+            content = response.json()["choices"][0]["message"]["content"]
+        except (ValueError, KeyError, IndexError, TypeError) as exc:
+            raise RuntimeError(f"Agent {self.name} : réponse locale invalide") from exc
+        if not isinstance(content, str) or not content.strip():
+            raise RuntimeError(f"Agent {self.name} : réponse locale sans texte")
         return content.strip()
