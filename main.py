@@ -14,7 +14,12 @@ import argparse
 import os
 import sys
 
-from orchestrator import Orchestrator
+from dotenv import load_dotenv
+
+# Charge le fichier .env s'il existe (sans écraser les variables déjà définies).
+load_dotenv()
+
+from orchestrator import Orchestrator  # noqa: E402
 
 
 def main() -> int:

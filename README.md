@@ -74,6 +74,28 @@ echo "Ma tâche" | python main.py                                           # de
 - `effort` réglable par agent (`low` pour les tâches simples, `high` pour
   l'orchestrateur) ; *adaptive thinking* activé là où le raisonnement aide.
 
+## LLM local (optionnel)
+
+Par défaut, tous les agents utilisent l'API Claude. Vous pouvez faire tourner
+les **agents spécialisés** (research, analyze, write) sur un modèle local, par
+exemple Ollama sur un VPS, via le fichier `.env` :
+
+```bash
+LLM_BACKEND=local
+LOCAL_LLM_BASE_URL=http://IP-DU-VPS:11434/v1   # toute API compatible OpenAI
+LOCAL_LLM_MODEL=llama3.1
+# LOCAL_LLM_API_KEY=...                         # si le serveur exige un jeton
+```
+
+Côté VPS (Ollama) : `ollama pull llama3.1`, puis exposez le port 11434
+(`OLLAMA_HOST=0.0.0.0`) derrière un pare-feu ou un tunnel SSH, jamais en
+accès public ouvert.
+
+- L'**orchestrateur reste sur Claude** : il pilote la boucle d'outils, ce que
+  les petits modèles locaux font mal. `ANTHROPIC_API_KEY` reste donc nécessaire.
+- `effort` et *thinking* sont propres à Claude et ignorés en mode local.
+- Pour forcer un backend sur un seul agent : `BaseAgent(..., backend="local")`.
+
 ## Hébergement
 
 Le code est **agnostique au déploiement** : application Python pure, lançable
